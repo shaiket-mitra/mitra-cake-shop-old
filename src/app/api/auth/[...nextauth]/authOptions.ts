@@ -1,9 +1,9 @@
-import connectDb from "@/lib/connectDb";
 import axios from "axios";
 import { NextAuthOptions } from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import bcrypt from "bcryptjs"
+import connectDb from "@/lib/connectDb";
 
 export const authOptions: NextAuthOptions = {
     providers: [

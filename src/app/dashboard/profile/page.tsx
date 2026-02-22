@@ -22,7 +22,6 @@ const Profile = () => {
             fill
             className="w-full h-full object-cover"
             priority
-            quality={100}
           />
           <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2">
             <div className="relative">

@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { handleAuth } from "./app/proxy";
 
 // Next.js 16+ Turbopack-compatible middleware entry
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   return handleAuth(request);
 }
 
