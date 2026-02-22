@@ -18,7 +18,6 @@ const AdminStatistics = () => {
   });
 
   const { totalUser, totalcakes, totalOrders, totalPrice } = statData || {};
-  console.log(statData);
 
   if (isLoading) return <LoadingSpinner></LoadingSpinner>;
 

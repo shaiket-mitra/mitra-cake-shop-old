@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function PATCH(request: NextRequest) {
     const { email } = await request.json();
-    console.log("email")
     try {
         const { usersCollection } = await connectDb();
         const query = { email }

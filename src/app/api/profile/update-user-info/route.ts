@@ -6,7 +6,6 @@ export async function PATCH(request: NextRequest) {
     const session = await getServerSession(authOptions);
     const user = session?.user;
     const userInfoForUpdate = await request.json()
-    console.log("userInfoForUpdate", userInfoForUpdate)
     try {
         const { usersCollection } = await connectDb();
         const existingUser = await usersCollection.findOne({ email: user?.email })

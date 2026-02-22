@@ -3,7 +3,6 @@ import { getToken } from "next-auth/jwt";
 
 export async function middleware(request: NextRequest) {
   const token = await getToken({ req: request });
-  console.log("token", token)
   const pathname = request.nextUrl.pathname;
 
   if (token && (pathname.startsWith("/login") || pathname.startsWith("/signup"))) {

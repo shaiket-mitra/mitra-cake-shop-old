@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest, { params }: any) {
     const { email } = await params;
-    console.log("email", email)
     try {
         const { ordersCollection } = await connectDb();
         const query = { "seller": email };

@@ -29,7 +29,6 @@ export default function VerifyForgotPassOtpPage() {
   async function handleResendOtp() {
     setResendingOtp(true);
     const { data } = await axios.patch("/api/resendOtp-forgotPass", { email });
-    console.log(data);
     if (data.success) {
       toast.success(data.message);
       router.push("/login");

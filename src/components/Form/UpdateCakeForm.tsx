@@ -18,7 +18,6 @@ const UpdateCakeForm = ({
   closeModal: () => void;
 }) => {
   const { image, name, category, price, quantity, description } = cake || {};
-  console.log("cake", cake);
   const [previewImage, setPreviewImage] = useState(image);
   const [imageError, setImageError] = useState("");
 

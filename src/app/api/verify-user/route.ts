@@ -5,7 +5,6 @@ export async function PATCH(request: NextRequest) {
     try {
         // Parse OTP from request body
         const { otp, email } = await request.json();
-        console.log(otp, email);
 
         // Get authenticated session
         if (!email) {
