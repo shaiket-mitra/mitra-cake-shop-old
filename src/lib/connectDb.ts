@@ -1,62 +1,48 @@
-import { MongoClient, Db, Collection, ServerApiVersion } from "mongodb";
+import { MongoClient, ServerApiVersion } from 'mongodb';
 
 const uri = process.env.MONGODB_URI!;
 if (!uri) throw new Error("MONGODB_URI is not defined in .env");
 
-// Cached variables for hot reloads (Next.js)
-let cachedClient: MongoClient | null = null;
-let cachedDb: Db | null = null;
+let client: MongoClient | null = null;
+let mitraMartDb: any = null;
+let usersCollection: any = null;
+let cakesCollection: any = null;
+let ordersCollection: any = null;
 
-let usersCollection: Collection | null = null;
-let cakesCollection: Collection | null = null;
-let ordersCollection: Collection | null = null;
+export default async function connectDb() {
+  if (!client) {
+    client = new MongoClient(uri, {
+      serverApi: {
+        version: ServerApiVersion.v1,
+        strict: true,
+        deprecationErrors: true,
+      },
+    });
 
-export interface DbCollections {
-  client: MongoClient;
-  db: Db;
-  usersCollection: Collection;
-  cakesCollection: Collection;
-  ordersCollection: Collection;
-}
+    try {
+      await client.connect();
+      console.log("Connected to MongoDB successfully!");
 
-export default async function connectDb(): Promise<DbCollections> {
-  if (cachedClient && cachedDb) {
-    return {
-      client: cachedClient,
-      db: cachedDb,
-      usersCollection: usersCollection!,
-      cakesCollection: cakesCollection!,
-      ordersCollection: ordersCollection!,
-    };
+      if (!mitraMartDb) {
+        mitraMartDb = client.db("mitraCakeShop_db");
+      }
+
+      if (!usersCollection) {
+        usersCollection = mitraMartDb.collection("usersCollection")
+      }
+      if (!cakesCollection) {
+        cakesCollection = mitraMartDb.collection("cakes")
+      }
+      if (!ordersCollection) {
+        ordersCollection = mitraMartDb.collection("orders")
+      }
+
+
+    } catch (error) {
+      console.error("Error connecting to MongoDB:", error);
+      throw error;
+    }
   }
 
-  const client = new MongoClient(uri, {
-    serverApi: {
-      version: ServerApiVersion.v1,
-      strict: true,
-      deprecationErrors: true,
-    },
-    // Optional settings to prevent timeout issues
-    connectTimeoutMS: 10000,
-    socketTimeoutMS: 45000,
-  });
-
-  try {
-    await client.connect();
-    console.log("✅ Connected to MongoDB successfully!");
-
-    const db = client.db(); // db name already in URI
-
-    usersCollection = db.collection("users");
-    cakesCollection = db.collection("cakes");
-    ordersCollection = db.collection("orders");
-
-    cachedClient = client;
-    cachedDb = db;
-
-    return { client, db, usersCollection, cakesCollection, ordersCollection };
-  } catch (error) {
-    console.error("❌ Error connecting to MongoDB:", error);
-    throw error;
-  }
+  return { client, mitraMartDb, usersCollection, cakesCollection, ordersCollection };
 }
