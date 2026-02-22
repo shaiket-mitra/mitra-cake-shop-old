@@ -69,7 +69,7 @@ export default function AllDiscountedCakesPage() {
           transition={{
             duration: 4,
             repeat: Infinity,
-            ease: "easeInOut",
+            ease: [0.42, 0, 0.58, 1],
           }}
         >
           <GiPriceTag />
@@ -83,7 +83,7 @@ export default function AllDiscountedCakesPage() {
           transition={{
             duration: 4,
             repeat: Infinity,
-            ease: "easeInOut",
+            ease: [0.42, 0, 0.58, 1],
             delay: 1,
           }}
         >

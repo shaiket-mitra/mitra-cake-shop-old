@@ -1,6 +1,6 @@
 "use client";
 
-import { AiOutlineMenu, AiOutlineUser } from "react-icons/ai";
+import { AiOutlineMenu } from "react-icons/ai";
 import { FiLogOut } from "react-icons/fi";
 import { BsBoxSeam } from "react-icons/bs";
 import { MdDashboard } from "react-icons/md";
@@ -11,7 +11,7 @@ import useAuth from "@/hooks/useAuth";
 import { signOut } from "next-auth/react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 
 const Navbar = () => {
   const { sessionUser } = useAuth();
@@ -20,6 +20,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // Redirect if token expired
   useEffect(() => {
     if (sessionUser?.tokenExpired) {
       router.push("/logout");
@@ -29,60 +30,54 @@ const Navbar = () => {
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
-    
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  if (pathname.startsWith("/dashboard")) {
-    return null;
-  }
+  if (pathname.startsWith("/dashboard")) return null;
 
   // Animation variants
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0, y: -20 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.3,
-        ease: "easeOut"
-      }
-    }
+        ease: [0.42, 0, 0.58, 1], // cubic-bezier safe
+      },
+    },
   };
 
-  const dropdownVariants = {
+  const dropdownVariants: Variants = {
     hidden: { opacity: 0, y: -10 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.2,
-        ease: "easeOut"
-      }
+        ease: [0.42, 0, 0.58, 1],
+      },
     },
     exit: {
       opacity: 0,
       y: -10,
       transition: {
         duration: 0.15,
-        ease: "easeIn"
-      }
-    }
+        ease: [0.42, 0, 1, 1],
+      },
+    },
   };
 
-  const buttonHover = {
-    scale: 1.03,
-    transition: { duration: 0.2 }
-  };
-
-  const buttonTap = {
-    scale: 0.98
-  };
+  const buttonHover = { scale: 1.03, transition: { duration: 0.2 } } as const;
+  const buttonTap = { scale: 0.98 } as const;
 
   return (
     <motion.header
@@ -95,12 +90,18 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <motion.span 
+            <motion.span
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="text-xl md:text-2xl lg:text-2xl font-bold bg-white bg-clip-text text-transparent"
             >
-              <Image src={"/shop-logo.png"} alt="shop logo" width={200} height={200} className=" sm:w-44 w-[8rem]"></Image>
+              <Image
+                src={"/shop-logo.png"}
+                alt="shop logo"
+                width={200}
+                height={200}
+                className="sm:w-44 w-[8rem]"
+              />
             </motion.span>
           </Link>
 
@@ -119,7 +120,7 @@ const Navbar = () => {
                   className="flex items-center space-x-2 focus:outline-none"
                   aria-label="User menu"
                 >
-                  <motion.div 
+                  <motion.div
                     whileHover={{ scale: 1.1 }}
                     className="relative h-9 w-9 rounded-full border-2 border-pink-100 overflow-hidden"
                   >
@@ -154,7 +155,7 @@ const Navbar = () => {
                             {sessionUser?.email}
                           </p>
                         </div>
-                        
+
                         {sessionUser?.role === "Customer" ? (
                           <motion.div whileHover={{ x: 2 }}>
                             <Link
@@ -178,7 +179,7 @@ const Navbar = () => {
                             </Link>
                           </motion.div>
                         )}
-                        
+
                         <motion.div whileHover={{ x: 2 }}>
                           <button
                             onClick={async () => {
@@ -206,10 +207,11 @@ const Navbar = () => {
                     Sign in
                   </Link>
                 </motion.div>
-                <motion.div 
-                  whileHover={{ 
+                <motion.div
+                  whileHover={{
                     scale: 1.05,
-                    boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)"
+                    boxShadow:
+                      "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
                   }}
                   whileTap={{ scale: 0.98 }}
                 >
