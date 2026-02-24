@@ -66,7 +66,7 @@ const Cakes = () => {
                   Our Letest Collections - save on these sweet deals
                 </p>
               </div>
-              <div className="flex items-center space-x-2 ">
+              {/* <div className="flex items-center space-x-2 ">
                 <span className="px-4 py-2 bg-pink-100 text-pink-600 rounded-full font-medium flex items-center min-w-28">
                   <FiTag className="mr-2" />
                   {cakes.length} Items
@@ -87,7 +87,7 @@ const Cakes = () => {
                     />
                   </svg>
                 </span>
-              </div>
+              </div> */}
             </div>
           </Link>
         </motion.div>

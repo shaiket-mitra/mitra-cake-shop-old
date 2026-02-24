@@ -31,7 +31,7 @@ const DiscountSec = ({ cakes }: any) => {
                 Limited-time offers - save on these sweet deals
               </p>
             </div>
-            <div className="flex items-center space-x-2 ">
+            {/* <div className="flex items-center space-x-2 ">
               <span className="px-4 py-2 bg-pink-100 text-pink-600 rounded-full font-medium flex items-center min-w-28">
                 <FiTag className="mr-2" />
                 {discountedCakes.length} Items
@@ -52,7 +52,7 @@ const DiscountSec = ({ cakes }: any) => {
                   />
                 </svg>
               </span>
-            </div>
+            </div> */}
           </div>
         </Link>
       </motion.div>
